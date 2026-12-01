@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkShort — URL Shortener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <header class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">↗</span>
+            LinkShort
+        </a>
+        <span class="nav-label">SMART LINK MANAGEMENT</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <div class="eyebrow">SIMPLE. FAST. POWERFUL.</div>
+            <h1>Shorten links.<br><span>Share smarter.</span></h1>
+            <p class="hero-description">
+                Transform long URLs into clean, shareable links in seconds.
+                Track clicks and manage all your links in one place.
+            </p>
+        </section>
+
+        <section class="shortener-card">
+            <form id="shortenForm">
+                <label for="urlInput">Enter your long URL</label>
+
+                <div class="input-group">
+                    <input
+    type="url"
+    id="urlInput"
+    placeholder="https://example.com/your/very/long/link"
+    required
+>
+
+<input
+    type="text"
+    id="customAlias"
+    placeholder="Custom alias (optional)"
+    maxlength="30"
+    pattern="[A-Za-z0-9_-]+"
+    title="Use only letters, numbers, hyphens and underscores"
+>
+                    <button type="submit" id="shortenBtn">
+                        Shorten URL <span>→</span>
+                    </button>
+                </div>
+            </form>
+
+            <p id="message" class="message"></p>
+
+            
+<div id="resultBox" class="result-box hidden">
+    <div class="result-content">
+        <div>
+            <span class="result-label">YOUR SHORT LINK</span>
+            <a id="shortUrl" href="#" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+
+        <div class="result-actions">
+            <button id="copyBtn" class="copy-btn">Copy link</button>
+            <button id="qrBtn" class="copy-btn">Generate QR</button>
+        </div>
+    </div>
+
+    <div id="qrBox" class="qr-box hidden">
+        <h3>Your QR Code</h3>
+        <img id="qrImage" src="" alt="QR Code">
+        <a id="downloadQR" class="copy-btn" download="LinkShort-QR.png">
+            Download QR PNG
+        </a>
+    </div>
+</div>
+
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-icon">🔗</span>
+                <p>Total links</p>
+                <h2 id="totalLinks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">👆</span>
+                <p>Total clicks</p>
+                <h2 id="totalClicks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">⚡</span>
+                <p>Platform</p>
+                <h2>Active</h2>
+            </div>
+        </section>
+
+        <section class="links-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Your links</h2>
+                    <p>Manage your shortened URLs</p>
+                </div>
+                <button id="refreshBtn" class="refresh-btn">↻ Refresh</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>SHORT LINK</th>
+                            <th>ORIGINAL URL</th>
+                            <th>CLICKS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="linksTable">
+                        <tr>
+                            <td colspan="4" class="empty-state">
+                                Loading your links...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <p>Built with Python & Flask</p>
+            <p>LinkShort © 2026</p>
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
